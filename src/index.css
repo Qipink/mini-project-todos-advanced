@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+@import "tailwindcss";
+:root {
+  --gray-700: #0d0d0d;
+  --gray-600: #1a1a1a;
+  --gray-500: #262626;
+  --gray-400: #333333;
+  --gray-300: #808080;
+  --gray-200: #d9d9d9;
+  --gray-100: #f2f2f2;
+
+  --blue: #4ea8de;
+  --purple: #8284fa;
+  --purple-dark: #5e60ce;
+  --blue-dark: #1e6f9f;
+  --danger: #e25858;
+}
+
+@theme {
+  --font-sans: "Inter", "sans-serif";
+
+  --color-gray-700: var(--gray-700);
+  --color-gray-600: var(--gray-600);
+  --color-gray-500: var(--gray-500);
+  --color-gray-400: var(--gray-400);
+  --color-gray-300: var(--gray-300);
+  --color-gray-200: var(--gray-200);
+  --color-gray-100: var(--gray-100);
+
+  --color-blue: var(--blue);
+  --color-purple: var(--purple);
+  --color-purple-dark: var(--purple-dark);
+  --color-blue-dark: var(--blue-dark);
+  --color-danger: var(--danger);
+}
+
+body {
+  font-family: var(--font-sans); 
+  line-height: 1.4; 
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
