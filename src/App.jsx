@@ -1,10 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo, lazy, Suspense } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { getTodos } from './redux/TodoSlice';
-import TodoForm from './components/TodoForm';
 import TodoItem from './components/TodoItem';
 import Logo from './components/ui/Logo';
 import { ClipboardList } from 'lucide-react';
+
+// 1. LAZY LOADING: Memisahkan bundle TodoForm agar tidak menahan render pertama halaman
+const TodoForm = lazy(() => import('./components/TodoForm'));
 
 export default function App() {
   const dispatch = useDispatch();
@@ -15,8 +17,13 @@ export default function App() {
   }, [dispatch]);
 
   const taskCount = items.length;
-  const completedCount = items.filter((i) => i.completed).length;
+  
+  const completedCount = useMemo(() => {
+    return items.filter((i) => i.completed).length;
+  }, [items]);
 
+  const uncompletedCount = taskCount - completedCount;
+  
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-600 text-gray-100 flex flex-col items-center transition-colors duration-300">
 
@@ -29,14 +36,18 @@ export default function App() {
       </div>
 
       <div className="w-full max-w-2xl px-4 relative z-10">
-        <TodoForm />
+        
+        {/* 3. SUSPENSE: Menampilkan placeholder sejenak saat TodoForm sedang diload */}
+        <Suspense fallback={<div className="h-14 w-full bg-gray-300 dark:bg-gray-500 animate-pulse rounded-lg -mt-8 relative z-10"></div>}>
+          <TodoForm />
+        </Suspense>
 
         {/* INFO COUNTER */}
         <div className="flex justify-between mt-16 mb-6 font-bold text-sm">
           <div className="flex items-center gap-2 text-blue">
             <span>Belum Selesai</span>
             <span className="bg-blue text-gray-200 dark:bg-gray-400 px-2 py-0.5 rounded-full text-xs">
-              {taskCount}
+              {uncompletedCount}
             </span>
           </div>
 
@@ -67,4 +78,4 @@ export default function App() {
       </div>
     </div>
   );
-}
+} 

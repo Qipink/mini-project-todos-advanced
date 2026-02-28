@@ -1,8 +1,10 @@
+import React from 'react';
 import { Trash2, Check } from 'lucide-react';
 import { useDispatch } from 'react-redux';
 import { deleteTodo, toggleTodo } from '../redux/TodoSlice';
 
-export default function TodoItem({ item }) {
+
+const TodoItem = ({ item }) => {
     const dispatch = useDispatch();
 
     return (
@@ -47,3 +49,5 @@ export default function TodoItem({ item }) {
         </div>
     );
 }
+
+export default React.memo(TodoItem);
