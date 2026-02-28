@@ -1,0 +1,61 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Komponen TodoItem > harus cocok dengan snapshot (Snapshot Testing) 1`] = `
+<div>
+  <div
+    class="
+        flex items-start gap-3 p-4 rounded-lg mb-3 shadow-sm border transition-colors duration-200
+        dark:bg-gray-500 dark:border-gray-400
+        bg-gray-100 border-gray-500
+      "
+  >
+    <button
+      class="
+          w-5 h-5 rounded-full border-2 flex items-center justify-center mt-1 transition-all cursor-pointer
+          border-blue hover:bg-blue-dark/20
+        "
+    />
+    <p
+      class="
+        flex-1 text-sm transition-colors duration-200 break-all
+        text-gray-500 dark:text-gray-100
+      "
+    >
+      Belajar Unit Testing
+    </p>
+    <button
+      class="text-gray-300 hover:text-danger hover:bg-gray-400 p-1 rounded transition-colors cursor-pointer"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-trash2 lucide-trash-2"
+        fill="none"
+        height="18"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="18"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M10 11v6"
+        />
+        <path
+          d="M14 11v6"
+        />
+        <path
+          d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"
+        />
+        <path
+          d="M3 6h18"
+        />
+        <path
+          d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+        />
+      </svg>
+    </button>
+  </div>
+</div>
+`;
